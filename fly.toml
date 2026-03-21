@@ -3,12 +3,5 @@ primary_region = "iad"  # Ashburn, Virginia — US East
 
 [build]
 
-[env]
-  TG_SESSION_NAME = "/data/watch_session"
-
 # No HTTP service — this is a background worker
-# CMD is defined in Dockerfile (entrypoint.sh)
-
-[[mounts]]
-  source = "session_data"
-  destination = "/data"
+# Session is loaded from TG_SESSION_STRING secret (StringSession)
