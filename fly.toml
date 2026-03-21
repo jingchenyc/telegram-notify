@@ -1,5 +1,5 @@
 app = "telegram-notify"
-primary_region = "nrt"  # Tokyo — closest to Taiwan/Asia
+primary_region = "iad"  # Ashburn, Virginia — US East
 
 [build]
 
