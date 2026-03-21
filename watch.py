@@ -11,13 +11,17 @@ import asyncio
 import os
 from dotenv import load_dotenv
 from telethon import TelegramClient, events
+from telethon.sessions import StringSession
 from telethon.tl.types import Channel
 
 load_dotenv()
 
 API_ID = int(os.environ["TG_API_ID"])
 API_HASH = os.environ["TG_API_HASH"]
-SESSION_NAME = os.environ.get("TG_SESSION_NAME", "watch_session")
+
+# Prefer StringSession (for cloud deployments) over file-based session
+_session_string = os.environ.get("TG_SESSION_STRING", "")
+SESSION = StringSession(_session_string) if _session_string else os.environ.get("TG_SESSION_NAME", "watch_session")
 
 def _parse_id(s):
     s = s.strip()
@@ -31,7 +35,7 @@ TARGET_USERS = [_parse_id(u) for u in os.environ["TARGET_USERS"].split(",")]
 NOTIFY_TO = os.environ.get("NOTIFY_TO", "me")
 
 async def main():
-    async with TelegramClient(SESSION_NAME, API_ID, API_HASH) as client:
+    async with TelegramClient(SESSION, API_ID, API_HASH) as client:
         @client.on(events.NewMessage(chats=TARGET_CHATS, from_users=TARGET_USERS))
         async def handler(event):
             sender = await event.get_sender()
