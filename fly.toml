@@ -7,8 +7,7 @@ primary_region = "iad"  # Ashburn, Virginia — US East
   TG_SESSION_NAME = "/data/watch_session"
 
 # No HTTP service — this is a background worker
-[processes]
-  app = "python watch.py"
+# CMD is defined in Dockerfile (entrypoint.sh)
 
 [[mounts]]
   source = "session_data"
