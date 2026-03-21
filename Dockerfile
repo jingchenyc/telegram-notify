@@ -9,7 +9,6 @@ COPY watch.py resolve_ids.py list_chats.py .env.example entrypoint.sh ./
 
 RUN chmod +x entrypoint.sh
 
-# Session file lives on a persistent volume mounted at /data
-ENV TG_SESSION_NAME=/data/watch_session
+ENV PYTHONUNBUFFERED=1
 
 CMD ["./entrypoint.sh"]
